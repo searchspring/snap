@@ -1,0 +1,22 @@
+{
+	// Checks the types of the test files of every package but snap-preact, which compiles JSX differently and has a
+	// config of its own. Nothing else checks them: the builds leave them out, and Jest only strips the types.
+	// Run both with `npm run typecheck:tests`. They read the built packages, so build first.
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"noEmit": true,
+		"types": ["jest", "node"],
+		"jsx": "react",
+		"jsxFactory": "h",
+		"jsxFragmentFactory": "Fragment"
+	},
+	"include": [
+		"packages/*/src/**/*.test.ts",
+		"packages/*/src/**/*.test.tsx",
+		"packages/snap-platforms/*/src/**/*.test.ts",
+		"packages/*/src/**/*.d.ts",
+		"packages/snap-preact-components/src/setupTests.ts"
+	],
+	// replaces the parent's list, which leaves the tests out
+	"exclude": ["**/node_modules/*", "**/dist/**", "**/coverage/*", "packages/snap-preact/**"]
+}

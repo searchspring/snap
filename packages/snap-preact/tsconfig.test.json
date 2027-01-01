@@ -1,0 +1,11 @@
+{
+	// Checks the types of this package's test files. See tsconfig.test.json in the root.
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"noEmit": true,
+		"types": ["jest", "node"]
+	},
+	"include": ["src/**/*.test.ts", "src/**/*.test.tsx"],
+	// replaces the parent's list, which leaves the tests out
+	"exclude": ["**/node_modules/*", "**/dist/**", "**/coverage/*"]
+}

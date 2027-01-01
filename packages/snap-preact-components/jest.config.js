@@ -14,6 +14,6 @@ module.exports = {
 		'^preact/test-utils$': '<rootDir>/../../node_modules/preact/test-utils/dist/testUtils.js',
 		'^preact/jsx-runtime$': '<rootDir>/../../node_modules/preact/jsx-runtime/dist/jsxRuntime.js',
 	},
-	setupFilesAfterEnv: ['<rootDir>/src/setupTests.ts'],
+	setupFilesAfterEnv: [...rootConfig.setupFilesAfterEnv, '<rootDir>/src/setupTests.ts'],
 	testTimeout: 10000,
 };

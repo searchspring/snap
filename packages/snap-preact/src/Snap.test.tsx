@@ -13,6 +13,8 @@ import { Snap, SnapConfig, DEV_COOKIE } from './Snap';
 import type { AutocompleteStore } from '@searchspring/snap-store-mobx';
 import { ClientGlobals } from '@searchspring/snap-client';
 
+jest.spyOn(global.window, 'fetch').mockImplementation(() => Promise.resolve({ status: 200, json: () => Promise.resolve({}) } as Response));
+
 const generateBaseConfig = (): SnapConfig => {
 	return {
 		client: {
