@@ -1,6 +1,6 @@
 import { h } from 'preact';
 
-import { render, waitFor } from '@testing-library/preact';
+import { act, render } from '@testing-library/preact';
 import userEvent from '@testing-library/user-event';
 
 import { Dropdown } from './Dropdown';
@@ -320,44 +320,63 @@ describe('Dropdown Component', () => {
 	});
 
 	it('correctly handles touch events with toggleOnHover enabled', async () => {
-		const toggleFn = jest.fn();
+		// a fake clock, so that the 300ms in which hovers are ignored after a tap pass only when the test says so
+		jest.useFakeTimers();
 
-		const rendered = render(<Dropdown button={'open me'} onToggle={toggleFn} toggleOnHover />);
+		try {
+			const toggleFn = jest.fn();
 
-		const button = rendered.container.querySelector('.ss__dropdown__button')!;
-		const dropdown = rendered.container.querySelector('.ss__dropdown')!;
+			const rendered = render(<Dropdown button={'open me'} onToggle={toggleFn} toggleOnHover />);
 
-		expect(dropdown).not.toHaveClass('ss__dropdown--open');
+			const button = rendered.container.querySelector('.ss__dropdown__button')!;
+			const dropdown = rendered.container.querySelector('.ss__dropdown')!;
 
-		const touchStartEvent = new Event('touchstart', { bubbles: true });
-		button.dispatchEvent(touchStartEvent);
+			// the touch has to be rendered before the click, as in a browser: the click hovers first, and that hover must be ignored
+			const tap = async () => {
+				await act(() => {
+					button.dispatchEvent(new Event('touchstart', { bubbles: true }));
+				});
+				await act(() => userEvent.click(button));
+			};
 
-		await userEvent.click(button);
+			expect(dropdown).not.toHaveClass('ss__dropdown--open');
 
-		// dropdown is opened
-		waitFor(() => {
+			await tap();
+
+			// dropdown is opened
 			expect(dropdown).toHaveClass('ss__dropdown--open');
-		});
-		expect(toggleFn).toHaveBeenCalled();
+			expect(toggleFn).toHaveBeenCalledTimes(1);
 
-		await userEvent.click(button);
+			await tap();
 
-		// dropdown is closed
-		waitFor(() => {
+			// dropdown is closed
 			expect(dropdown).not.toHaveClass('ss__dropdown--open');
-		});
-		expect(toggleFn).toHaveBeenCalled();
+			expect(toggleFn).toHaveBeenCalledTimes(2);
 
-		await userEvent.hover(dropdown);
+			await act(() => {
+				jest.advanceTimersByTime(200);
+			});
 
-		// expect that hover will not have changed the class
-		waitFor(() => {
+			// the taps left the pointer on the dropdown, so it has to leave before it can enter again
+			await act(() => userEvent.unhover(dropdown));
+			await act(() => userEvent.hover(dropdown));
+
+			// expect that hover will not have changed the class
 			expect(dropdown).not.toHaveClass('ss__dropdown--open');
-		});
+			expect(toggleFn).toHaveBeenCalledTimes(2);
 
-		// hovering again will work after touchevents are reset
-		await userEvent.hover(dropdown);
-		expect(dropdown).toHaveClass('ss__dropdown--open');
+			// hovering again will work after touchevents are reset
+			await act(() => {
+				jest.advanceTimersByTime(100);
+			});
+			await act(() => userEvent.unhover(dropdown));
+			await act(() => userEvent.hover(dropdown));
+
+			expect(dropdown).toHaveClass('ss__dropdown--open');
+			expect(toggleFn).toHaveBeenCalledTimes(3);
+		} finally {
+			jest.useRealTimers();
+		}
 	});
 
 	it('disables styles', () => {

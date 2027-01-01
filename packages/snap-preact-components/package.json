@@ -19,7 +19,7 @@
 		"build:docs": "build-storybook -o ./docs",
 		"dev": "tsc --watch",
 		"format": "prettier --write 'src/**/*.{js,jsx,ts,tsx}'",
-		"lint": "eslint 'src/components/**/*.{js,jsx,ts,tsx}'",
+		"lint": "eslint 'src/components/**/*.{js,jsx,ts,tsx}' 'src/**/*.test.{ts,tsx}'",
 		"storybook": "start-storybook -p 6006",
 		"cypress": "cypress open --project tests",
 		"cypress:headless": "cypress run --component --project tests",
