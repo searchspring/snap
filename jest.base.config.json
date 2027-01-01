@@ -1,6 +1,6 @@
 {
 	"transform": {
-		"^.+\\.tsx?$": "ts-jest"
+		"^.+\\.tsx?$": ["ts-jest", { "isolatedModules": true }]
 	},
 	"testRegex": "\\.(test|spec)\\.(jsx?|tsx?)$",
 	"moduleFileExtensions": ["ts", "tsx", "js", "jsx", "json", "node"],
@@ -9,5 +9,6 @@
 	"testEnvironment": "jsdom",
 	"collectCoverage": true,
 	"verbose": true,
-	"roots": ["<rootDir>/src"]
+	"roots": ["<rootDir>/src"],
+	"setupFilesAfterEnv": ["<rootDir>/../snap-shared/src/test/offline.ts"]
 }

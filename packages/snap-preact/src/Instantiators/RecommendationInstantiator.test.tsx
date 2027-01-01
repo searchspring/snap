@@ -8,6 +8,8 @@ import { MockClient } from '@searchspring/snap-shared';
 import { Next } from '@searchspring/snap-event-manager';
 import { waitFor } from '@testing-library/preact';
 
+jest.spyOn(global.window, 'fetch').mockImplementation(() => Promise.resolve({ status: 200, json: () => Promise.resolve({}) } as Response));
+
 const DEFAULT_PROFILE = 'trending';
 const CART_COOKIE = 'ssCartProducts';
 

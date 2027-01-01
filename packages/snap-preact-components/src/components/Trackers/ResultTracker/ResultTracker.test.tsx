@@ -13,6 +13,8 @@ import { MockClient } from '@searchspring/snap-shared';
 import { RecommendationController } from '@searchspring/snap-controller';
 import { ResultTracker } from './ResultTracker';
 
+jest.spyOn(global.window, 'fetch').mockImplementation(() => Promise.resolve({ status: 200, json: () => Promise.resolve({}) } as Response));
+
 const globals = { siteId: '8uyt2m' };
 
 const recommendConfig: RecommendationStoreConfig = {
