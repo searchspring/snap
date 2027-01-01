@@ -74,7 +74,13 @@ export function Image(properties: ImageProps): JSX.Element {
 					}}
 					onClick={(e: React.MouseEvent<HTMLImageElement>) => onClick && onClick(e)}
 					onError={(e: React.MouseEvent<HTMLImageElement>) => {
-						(e.target as HTMLImageElement).src = fallback || '';
+						const img = e.target as HTMLImageElement;
+						const fallbackSrc = fallback || '';
+						// a fallback that fails is not set again, as that would load it again without end
+						// img.src is always a full URL, so the attribute is compared
+						if (img.getAttribute('src') !== fallbackSrc) {
+							img.src = fallbackSrc;
+						}
 						onError && onError(e);
 					}}
 					onMouseOver={(e: React.MouseEvent<HTMLImageElement>) => {

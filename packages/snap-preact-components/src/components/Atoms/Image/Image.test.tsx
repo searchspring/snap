@@ -1,7 +1,7 @@
 import { h } from 'preact';
 
 import { ThemeProvider } from '../../../providers';
-import { render, waitFor } from '@testing-library/preact';
+import { fireEvent, render, waitFor } from '@testing-library/preact';
 
 import { Image, FALLBACK_IMAGE_URL } from './Image';
 import userEvent from '@testing-library/user-event';
@@ -64,6 +64,40 @@ describe('image Component', () => {
 			const rendered = render(<Image alt={badResult?.name!} src={badResult?.thumbnailImageUrl!} fallback={fallbackImage} />);
 			const imageElement = rendered.container.querySelector('.ss__image img');
 			expect(imageElement).toHaveAttribute('src', fallbackImage);
+		});
+
+		it.each([
+			['the default fallback', undefined, FALLBACK_IMAGE_URL],
+			['an empty fallback', '', ''],
+		])('should try %s only once when it fails too', (_, fallback, expectedSrc) => {
+			const onError = jest.fn();
+			const props = fallback === undefined ? {} : { fallback };
+			const rendered = render(<Image alt={result?.name!} src={result?.thumbnailImageUrl!} onError={onError} {...props} />);
+			const imageElement = rendered.container.querySelector('.ss__image img')!;
+			const setSrc = jest.spyOn(imageElement as HTMLImageElement, 'src', 'set');
+
+			fireEvent.error(imageElement);
+			fireEvent.error(imageElement);
+
+			expect(setSrc).toHaveBeenCalledTimes(1);
+			expect(setSrc).toHaveBeenCalledWith(expectedSrc);
+			expect(imageElement).toHaveAttribute('src', expectedSrc);
+			expect(onError).toHaveBeenCalledTimes(2);
+		});
+
+		it('should display the fallback again when a new src fails', () => {
+			const newSrc = rolloverImage!;
+			const rendered = render(<Image alt={result?.name!} src={result?.thumbnailImageUrl!} />);
+			const imageElement = rendered.container.querySelector('.ss__image img')!;
+
+			fireEvent.error(imageElement);
+			expect(imageElement).toHaveAttribute('src', FALLBACK_IMAGE_URL);
+
+			rendered.rerender(<Image alt={result?.name!} src={newSrc} />);
+			expect(imageElement).toHaveAttribute('src', newSrc);
+
+			fireEvent.error(imageElement);
+			expect(imageElement).toHaveAttribute('src', FALLBACK_IMAGE_URL);
 		});
 	});
 
