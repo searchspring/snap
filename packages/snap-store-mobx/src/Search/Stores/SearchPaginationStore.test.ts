@@ -60,8 +60,8 @@ describe('Pagination Store', () => {
 	it('sets the default pageSizeOptions', () => {
 		const paginationData = searchData.pagination;
 		const pagination = new SearchPaginationStore(searchConfig, services, paginationData, searchData.meta);
-		expect(pagination.pageSizeOptions).toBeDefined;
-		expect(pagination.pageSizeOptions[0].label).toBeDefined;
+		expect(pagination.pageSizeOptions).toBeDefined();
+		expect(pagination.pageSizeOptions[0].label).toBeDefined();
 		expect(pagination.pageSizeOptions[0].value).toBeGreaterThan(0);
 		expect(pagination.pageSizeOptions[0].active).toBeDefined();
 		expect(pagination.pageSizeOptions[0].url).toBeDefined();
@@ -126,7 +126,7 @@ describe('Pagination Store', () => {
 	it('knows the begin number', () => {
 		const paginationData = searchData.pagination;
 		const pagination = new SearchPaginationStore(searchConfig, services, paginationData, searchData.meta);
-		expect(pagination.begin).toBeDefined;
+		expect(pagination.begin).toBeDefined();
 		expect(pagination.begin).toBe(1);
 	});
 
@@ -134,14 +134,14 @@ describe('Pagination Store', () => {
 		searchData = mockData.searchMeta('page10');
 		const paginationData = searchData.pagination;
 		const pagination = new SearchPaginationStore(searchConfig, services, paginationData, searchData.meta);
-		expect(pagination.begin).toBeDefined;
+		expect(pagination.begin).toBeDefined();
 		expect(pagination.begin).toBe(217);
 	});
 
 	it('knows the end number when not on the last page', () => {
 		const paginationData = searchData.pagination;
 		const pagination = new SearchPaginationStore(searchConfig, services, paginationData, searchData.meta);
-		expect(pagination.end).toBeDefined;
+		expect(pagination.end).toBeDefined();
 
 		expect(pagination.end).toEqual(paginationData?.pageSize! * paginationData?.page!);
 		expect(pagination.end).toEqual(pagination.pageSize * pagination.page);
@@ -168,24 +168,24 @@ describe('Pagination Store', () => {
 	it('knows the total pages', () => {
 		const paginationData = searchData.pagination;
 		const pagination = new SearchPaginationStore(searchConfig, services, paginationData, searchData.meta);
-		expect(pagination.totalPages).toBeDefined;
+		expect(pagination.totalPages).toBeDefined();
 		expect(pagination.totalPages).toEqual(Math.ceil(paginationData?.totalResults! / paginationData?.pageSize!));
 	});
 
 	it('can get multiple pages', () => {
 		const paginationData = searchData.pagination;
 		const pagination = new SearchPaginationStore(searchConfig, services, paginationData, searchData.meta);
-		expect(pagination.multiplePages).toBeDefined;
+		expect(pagination.multiplePages).toBeDefined();
 		expect(pagination.multiplePages).toEqual(Boolean(paginationData?.pageSize! < paginationData?.totalResults!));
 	});
 
 	it('can get current page', () => {
 		const paginationData = searchData.pagination;
 		const pagination = new SearchPaginationStore(searchConfig, services, paginationData, searchData.meta);
-		expect(pagination.current).toBeDefined;
+		expect(pagination.current).toBeDefined();
 		expect(pagination.current.number).toBeGreaterThan(0);
 		expect(pagination.current.number).toBeLessThanOrEqual(pagination.last.number);
-		expect(pagination.current.active).toBeTruthy;
+		expect(pagination.current.active).toBeTruthy();
 
 		expect(pagination.current.url).toBeDefined();
 		expect(pagination.current.url.href).not.toMatch('page');
@@ -194,7 +194,7 @@ describe('Pagination Store', () => {
 	it('can get first page', () => {
 		const paginationData = searchData.pagination;
 		const pagination = new SearchPaginationStore(searchConfig, services, paginationData, searchData.meta);
-		expect(pagination.first).toBeDefined;
+		expect(pagination.first).toBeDefined();
 		expect(pagination.first.number).toEqual(1);
 		expect(pagination.first.active).toEqual(Boolean(paginationData?.page === 1));
 	});
@@ -202,7 +202,7 @@ describe('Pagination Store', () => {
 	it('can get last page', () => {
 		const paginationData = searchData.pagination;
 		const pagination = new SearchPaginationStore(searchConfig, services, paginationData, searchData.meta);
-		expect(pagination.last).toBeDefined;
+		expect(pagination.last).toBeDefined();
 		expect(pagination.last.number).toEqual(pagination.totalPages);
 		expect(pagination.last.active).toEqual(Boolean(pagination.totalPages === paginationData?.page));
 	});
@@ -221,7 +221,7 @@ describe('Pagination Store', () => {
 		const paginationData = searchData.pagination;
 		const pagination = new SearchPaginationStore(searchConfig, services, paginationData, searchData.meta);
 
-		expect(pagination.next).toBeDefined;
+		expect(pagination.next).toBeDefined();
 		expect(pagination.next?.number).toEqual(paginationData?.page! + 1);
 	});
 
@@ -237,7 +237,7 @@ describe('Pagination Store', () => {
 		const paginationData = searchData.pagination;
 		const pagination = new SearchPaginationStore(searchConfig, services, paginationData, searchData.meta);
 
-		expect(pagination.previous).toBeDefined;
+		expect(pagination.previous).toBeDefined();
 		expect(pagination.previous?.number).toEqual(paginationData?.page! - 1);
 	});
 

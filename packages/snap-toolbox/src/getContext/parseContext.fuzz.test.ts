@@ -327,7 +327,6 @@ function expectEquivalence(script: string): void {
 	Object.keys(evaluated.values).forEach((name) => {
 		parsedValues[name] = parsed.variables.has(name) ? parsed.variables.get(name) : undefined;
 	});
-	// eslint-disable-next-line jest/no-standalone-expect
 	expect({ script, values: canonical(parsedValues) }).toStrictEqual({ script, values: canonical(evaluated.values) });
 }
 

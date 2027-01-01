@@ -26,7 +26,7 @@ describe('Event Manager', () => {
 			testFunc();
 		});
 
-		expect(testFunc).not.toHaveBeenCalled;
+		expect(testFunc).not.toHaveBeenCalled();
 		expect(eventManager.events['testEvent']).toBeDefined();
 		expect(eventManager.events['testEvent'].constructor.name).toBe('MiddlewareManager');
 	});
@@ -40,7 +40,7 @@ describe('Event Manager', () => {
 			testFunc();
 		});
 
-		expect(testFunc).not.toHaveBeenCalled;
+		expect(testFunc).not.toHaveBeenCalled();
 
 		eventManager.fire('testEvent');
 
@@ -57,7 +57,7 @@ describe('Event Manager', () => {
 			testFunc(context);
 		});
 
-		expect(testFunc).not.toHaveBeenCalled;
+		expect(testFunc).not.toHaveBeenCalled();
 
 		eventManager.fire('testEvent', context);
 
@@ -96,9 +96,9 @@ describe('Event Manager', () => {
 			next();
 		});
 
-		expect(testFunc1).not.toHaveBeenCalled;
-		expect(testFunc2).not.toHaveBeenCalled;
-		expect(testFunc3).not.toHaveBeenCalled;
+		expect(testFunc1).not.toHaveBeenCalled();
+		expect(testFunc2).not.toHaveBeenCalled();
+		expect(testFunc3).not.toHaveBeenCalled();
 
 		eventManager.fire('testEvent');
 
@@ -128,8 +128,8 @@ describe('Event Manager', () => {
 			next();
 		});
 
-		expect(testFunc1).not.toHaveBeenCalled;
-		expect(testFunc2).not.toHaveBeenCalled;
+		expect(testFunc1).not.toHaveBeenCalled();
+		expect(testFunc2).not.toHaveBeenCalled();
 
 		eventManager.fire('testEvent');
 
@@ -160,8 +160,8 @@ describe('Event Manager', () => {
 			await next();
 		});
 
-		expect(testFunc1).not.toHaveBeenCalled;
-		expect(testFunc2).not.toHaveBeenCalled;
+		expect(testFunc1).not.toHaveBeenCalled();
+		expect(testFunc2).not.toHaveBeenCalled();
 
 		await expect(async () => {
 			await eventManager.fire('testEvent');

@@ -5,7 +5,8 @@
 			"dependsOn": ["^build"]
 		},
 		"lint": {
-			"cache": true
+			"cache": true,
+			"inputs": ["default", "{workspaceRoot}/.eslintrc.cjs"]
 		}
 	}
 }

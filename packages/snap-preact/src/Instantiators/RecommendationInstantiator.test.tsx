@@ -973,7 +973,7 @@ describe('RecommendationInstantiator', () => {
 		const recommendationInstantiator = new RecommendationInstantiator(attachmentConfig as RecommendationInstantiatorConfig, { client });
 		await wait();
 
-		Object.keys(recommendationInstantiator.controller).forEach(async (controllerId) => {
+		for (const controllerId of Object.keys(recommendationInstantiator.controller)) {
 			const controller = recommendationInstantiator.controller[controllerId];
 			const searchSpy = jest.spyOn(controller, 'search');
 			expect(searchSpy).not.toHaveBeenCalled();
@@ -997,7 +997,7 @@ describe('RecommendationInstantiator', () => {
 			await waitFor(() => {
 				expect(searchSpy).toHaveBeenCalled();
 			});
-		});
+		}
 	});
 
 	describe('cleanupStaleControllers', () => {
