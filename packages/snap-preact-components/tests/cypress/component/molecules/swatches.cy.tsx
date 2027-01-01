@@ -97,7 +97,7 @@ describe('Swatches Component', async () => {
 					value: 'red',
 					label: 'red',
 					available: true,
-					backgroundImageUrl: 'https://htmlcolorcodes.com/assets/images/colors/dark-red-color-solid-background-1920x1080.png',
+					backgroundImageUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',
 				},
 				{ value: 'Blue', label: 'Blue', available: true },
 				{ value: 'Green', label: 'Green', available: false },
